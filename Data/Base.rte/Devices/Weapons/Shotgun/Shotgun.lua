@@ -2,25 +2,20 @@ function Create(self)
 	self.pullTimer = Timer();
 	self.loaded = false;
 	self.rotFactor = math.pi;
-
+	self.OrgSupportOffset = self.SupportOffset;
+	
 	self.cockSound = CreateSoundContainer(self:StringValueExists("CockSound") and self:GetStringValue("CockSound") or "Base.rte/Chamber Round");
 end
 
+function OnFire(self)
+	self.shell = CreateMOSParticle("Base.rte/Shell");
+	self.loaded = false;
+	self.playedSound = false;
+	self.rotFactor = math.pi;
+end
+
 function ThreadedUpdate(self)
-	local parent;
-	local actor = self:GetRootParent();
-	if actor and IsAHuman(actor) then
-		parent = ToAHuman(actor);
-	end
-
-	if self.FiredFrame then
-		self.shell = CreateMOSParticle("Base.rte/Shell");
-		self.loaded = false;
-		self.playedSound = false;
-		self.rotFactor = math.pi;
-	end
-
-	if parent and not self.loaded and self.RoundInMagCount > 0 and not self.reloadCycle then
+	if self:IsBeingHeld() and not self.loaded and not self:IsEmpty() and not self.reloadCycle then
 		if self.pullTimer:IsPastSimMS(15000/self.RateOfFire) then
 			if not self.playedSound then
 				self.cockSound:Play(self.Pos);
@@ -28,15 +23,15 @@ function ThreadedUpdate(self)
 			end
 
 			if self.shell then
-				self.shell.Pos = self.Pos;
+				self.shell.Pos = self.EjectionPos;
 				self.shell.Vel = self.Vel + Vector(-6 * self.FlipFactor, -4):RadRotate(self.RotAngle);
 				self.shell.Team = self.Team;
 				self:RequestSyncedUpdate();
 			end
 
 			self.Frame = 1;
-			self.SupportOffset = Vector(1, 2);
-			local rotTotal = math.sin(self.rotFactor)/5;
+			self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+			local rotTotal = math.sin(self.rotFactor) * 0.2;
 			self.InheritedRotAngleOffset = rotTotal;
 			self.rotFactor = self.rotFactor - math.pi * 0.0005 * self.RateOfFire;
 		end
@@ -44,7 +39,7 @@ function ThreadedUpdate(self)
 		if self.rotFactor <= 0 then
 			self.loaded = true;
 			self.Frame = 0;
-			self.SupportOffset = Vector(4, 1);
+			self.SupportOffset = self.OrgSupportOffset;
 			self.rotFactor = 0;
 		end
 	else
