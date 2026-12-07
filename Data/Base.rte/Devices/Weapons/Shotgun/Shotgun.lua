@@ -29,8 +29,11 @@ function ThreadedUpdate(self)
 				self:RequestSyncedUpdate();
 			end
 
-			self.Frame = 1;
-			self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+			if self.Frame ~= 1 then
+				self.Frame = 1;
+				self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+			end
+
 			local rotTotal = math.sin(self.rotFactor) * 0.2;
 			self.InheritedRotAngleOffset = rotTotal;
 			self.rotFactor = self.rotFactor - math.pi * 0.0005 * self.RateOfFire;
