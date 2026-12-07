@@ -27,7 +27,6 @@ function ThreadedUpdate(self)
 		self.fireDelayTimer:Reset();
 		self.activated = false;
 		self.delayedFire = false;
-		
 	end
 	
 	if self.delayedFire and self.delayedFireTimer:IsPastSimMS(self.delayedFireTimeMS) then
@@ -36,16 +35,16 @@ function ThreadedUpdate(self)
 		self.delayedFirstShot = false;
 	end
 
-	local fire = self:IsActivated() and self.RoundInMagCount > 0
+	local fire = self:IsActivated() and not self:IsEmpty()
 
 	if self.delayedFirstShot == true then
-		if self.RoundInMagCount > 0 then
+		if not self:IsEmpty() then
 			self:Deactivate()
 		end
 		
 		--if self.parent:GetController():IsState(Controller.WEAPON_FIRE) and not self:IsReloading() then
 		if fire and not self:IsReloading() then
-			if not self.Magazine or self.RoundInMagCount < 1 then
+			if not self.Magazine or self:IsEmpty() then
 				--self:Reload()
 				self:Activate()
 			elseif not self.activated and not self.delayedFire and self.fireDelayTimer:IsPastSimMS(1 / (self.RateOfFire / 60) * 1000) then
