@@ -26,11 +26,10 @@ function ThreadedUpdate(self)
 		if self.Magazine then
 			self.Frame = 0;
 		elseif self:IsReloading() then
-			if self.ReloadProgress > 0.3 then
-				if self.Frame ~= 1 then
-					self.ejectSound:Play(self.Pos);
-					self.Frame = 1;
-				end
+			if self.Frame ~= 1 and self.ReloadProgress > 0.3 then
+				self.Frame = 1;
+				self.ejectSound:Play(self.Pos);
+
 				if self.shellsToEject > 0 then
 					self:RequestSyncedUpdate();
 				end
