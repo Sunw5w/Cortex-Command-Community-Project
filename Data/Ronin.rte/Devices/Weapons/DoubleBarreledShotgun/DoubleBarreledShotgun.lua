@@ -41,10 +41,12 @@ end
 
 function SyncedUpdate(self)
 	if self.shellsToEject > 0 then
-		local shell = CreateMOSParticle("Base.rte/Shell");
-		shell.Pos = self.Pos;
-		shell.Vel = self.Vel + Vector(-6 * self.FlipFactor, -3):RadRotate(self.RotAngle):DegRotate(math.random(-7, 7)) * RangeRand(0.7, 1);
-		MovableMan:AddParticle(shell);
-		self.shellsToEject = self.shellsToEject - 1;
+		for i = 1, self.shellsToEject do
+			local shell = CreateMOSParticle("Base.rte/Shell");
+			shell.Pos = self.Pos;
+			shell.Vel = self.Vel + Vector(-6 * self.FlipFactor, -3):RadRotate(self.RotAngle):DegRotate(math.random(-7, 7)) * RangeRand(0.7, 1);
+			MovableMan:AddParticle(shell);
+		end
+		self.shellsToEject = 0;
 	end
 end
