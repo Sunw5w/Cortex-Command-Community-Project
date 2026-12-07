@@ -31,17 +31,28 @@ function Create(self)
 					if firearms[class] then
 						local firearmToCreate = firearms[class][math.random(#firearms[class])];
 						local firearm;
-						if firearmToCreate == "Riot Shield" then
-							firearm = CreateHeldDevice(firearmToCreate, self.ModuleName);
-						else
+						if PresetMan:GetPreset("HDFirearm", firearmToCreate, self.ModuleName) then
 							firearm = CreateHDFirearm(firearmToCreate, self.ModuleName);
+						else
+							firearm = CreateHeldDevice(firearmToCreate, self.ModuleName);
 						end
-						firearm:SetGoldValue(firearm:GetGoldValue(0, 1, 1) * 0.6);
-						self:AddInventoryItem(firearm);
+						if firearm then
+							firearm:SetGoldValue(firearm:GetGoldValue(0, 1, 1) * 0.6);
+							self:AddInventoryItem(firearm);
+						end
 					end
 				end
 				if unit["Throwable"] then
-					self:AddInventoryItem(CreateTDExplosive(unit["Throwable"][math.random(#unit["Throwable"])], self.ModuleName));
+					local throwableToCreate = unit["Throwable"][math.random(#unit["Throwable"])];
+					local throwable;
+					if PresetMan:GetPreset("TDExplosive", throwableToCreate, self.ModuleName) then
+						throwable = CreateTDExplosive(throwableToCreate, self.ModuleName);
+					else
+						throwable = CreateThrownDevice(throwableToCreate, self.ModuleName);
+					end
+					if throwable then
+						self:AddInventoryItem(throwable);
+					end
 				end
 				if unit["Headgear"] and self.Head then
 					headgear = CreateAttachable("Ronin ".. unit["Headgear"][math.random(#unit["Headgear"])], self.ModuleName);
