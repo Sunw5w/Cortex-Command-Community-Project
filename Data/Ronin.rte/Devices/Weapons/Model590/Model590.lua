@@ -27,8 +27,10 @@ function ThreadedUpdate(self)
 				self.shell.Team = self.Team;
 				self:RequestSyncedUpdate();
 			end
-			self.Frame = 1;
-			self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+			if self.Frame ~= 1 then
+				self.Frame = 1;
+				self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+			end
 			local rotTotal = math.sin(self.rotFactor) * 0.2;
 			self.InheritedRotAngleOffset = rotTotal;
 			local jointOffset = Vector(self.JointOffset.X * self.FlipFactor, self.JointOffset.Y):RadRotate(self.RotAngle);
