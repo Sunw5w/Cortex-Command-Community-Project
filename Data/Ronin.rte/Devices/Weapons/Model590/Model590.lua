@@ -2,7 +2,7 @@ function Create(self)
 	self.pullTimer = Timer();
 	self.loaded = false;
 	self.rotFactor = math.pi;
-	self.OrgSupportOffset = self.SupportOffset;
+	self.orgSupportOffset = self.SupportOffset;
 	
 	self.cockSound = CreateSoundContainer("Ronin Model 590 Cock Sound", "Ronin.rte");
 end
@@ -29,7 +29,7 @@ function ThreadedUpdate(self)
 			end
 			if self.Frame ~= 1 then
 				self.Frame = 1;
-				self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+				self.SupportOffset = self.orgSupportOffset + Vector(-3, 1);
 			end
 			local rotTotal = math.sin(self.rotFactor) * 0.2;
 			self.InheritedRotAngleOffset = rotTotal;
@@ -41,7 +41,7 @@ function ThreadedUpdate(self)
 		if self.rotFactor <= 0 then
 			self.loaded = true;
 			self.Frame = 0;
-			self.SupportOffset = self.OrgSupportOffset;
+			self.SupportOffset = self.orgSupportOffset;
 			self.rotFactor = 0;
 		end
 	else
