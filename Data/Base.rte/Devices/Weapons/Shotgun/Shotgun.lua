@@ -2,7 +2,7 @@ function Create(self)
 	self.pullTimer = Timer();
 	self.loaded = false;
 	self.rotFactor = math.pi;
-	self.OrgSupportOffset = self.SupportOffset;
+	self.orgSupportOffset = self.SupportOffset;
 	
 	self.cockSound = CreateSoundContainer(self:StringValueExists("CockSound") and self:GetStringValue("CockSound") or "Base.rte/Chamber Round");
 end
@@ -31,7 +31,7 @@ function ThreadedUpdate(self)
 
 			if self.Frame ~= 1 then
 				self.Frame = 1;
-				self.SupportOffset = self.OrgSupportOffset + Vector(-3, 1);
+				self.SupportOffset = self.orgSupportOffset + Vector(-3, 1);
 			end
 
 			local rotTotal = math.sin(self.rotFactor) * 0.2;
@@ -42,7 +42,7 @@ function ThreadedUpdate(self)
 		if self.rotFactor <= 0 then
 			self.loaded = true;
 			self.Frame = 0;
-			self.SupportOffset = self.OrgSupportOffset;
+			self.SupportOffset = self.orgSupportOffset;
 			self.rotFactor = 0;
 		end
 	else
